@@ -45,3 +45,16 @@
 .tide-needle{background:linear-gradient(#fff,#70e6ed);box-shadow:0 0 15px #70e6ed}
 .tide-center{background:radial-gradient(circle at 35% 25%,#27869a,#092e43);border:2px solid #a4f7f477;color:#dfffff;box-shadow:0 0 22px #70e6ed55}
 @media(max-width:700px){.play-view[data-world] .game-mount{min-height:420px;padding:13px 8px}.arcade-game{gap:13px}.arcade-hud{font-size:8px}.arcade-hud span{padding:8px 7px}.echo-board{gap:8px;padding:13px}.echo-cell{border-radius:12px}.play-view[data-world] .game-toolbar{padding:12px}.play-view[data-world] .game-shell{border-radius:16px}}
+
+/* Distinct cover art for the discovery cards */
+.art-orbit{background:radial-gradient(circle at 70% 35%,#b8eaff 0 3%,#7772d9 4% 7%,transparent 8%),radial-gradient(ellipse at 70% 42%,#5147a8 0 18%,transparent 19%),linear-gradient(135deg,#101b3d,#3b397c 55%,#9b8fe9)}
+.art-orbit:before{width:190px;height:64px;right:5%;top:30%;border:3px solid #c7eaff99;background:transparent;transform:rotate(-24deg);box-shadow:0 0 18px #8ce4ff77}
+.art-echo{background:radial-gradient(circle at 50% 50%,#514176,#1a1730 70%);background-image:radial-gradient(circle at 50% 50%,#514176,#1a1730 70%),linear-gradient(135deg,#201832,#514176)}
+.art-echo:before{width:90px;height:90px;right:calc(50% - 45px);top:calc(50% - 45px);border-radius:20px;background:linear-gradient(135deg,#ff7aa7,#a68cff);box-shadow:0 0 28px #b68cff88}
+.art-courier{background:linear-gradient(160deg,#f6c78b,#7e9ca9 48%,#263e55)}
+.art-courier:before{width:100px;height:160px;right:12%;top:5%;border-radius:8px;background:repeating-linear-gradient(0deg,#f7d49b 0 8px,#33485d 9px 17px);transform:perspective(100px) rotateY(-18deg)}
+.art-maze{background:linear-gradient(135deg,#102f3b,#347b77 55%,#9ce5ce)}
+.art-maze:before{width:125px;height:125px;right:calc(50% - 62px);top:calc(50% - 62px);border:12px solid #b4f8e2;background:repeating-linear-gradient(45deg,#1a4852 0 9px,#286b70 10px 17px);border-radius:14px;transform:rotate(45deg);box-shadow:0 0 25px #70e6d088}
+.art-tide{background:radial-gradient(circle at 50% 50%,#c2f7f5 0 4%,#399cae 5% 10%,transparent 11%),repeating-radial-gradient(circle at 50% 50%,#8bdde0 0 2px,#2e8197 3px 7px,#0d3e5a 8px 15px)}
+.art-tide:before{width:145px;height:145px;right:calc(50% - 72px);top:calc(50% - 72px);border:9px solid #d1ffff99;background:transparent;box-shadow:0 0 22px #8ef4f1aa}
+.game-error{text-align:center;color:#f4f2ff;padding:35px;max-width:400px}.game-error>div{font-size:38px;color:#ffbd75}.game-error h3{margin:10px 0}.game-error p{color:#aab5c6;font-size:13px;line-height:1.6}
