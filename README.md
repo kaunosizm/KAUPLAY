@@ -1,16 +1,26 @@
 # KAUPLAY
 
-KAUPLAY, mobil öncelikli klasik mini arcade oyunları platformudur.
+KAUPLAY is a lightweight, mobile-first mini arcade built with vanilla HTML, CSS and JavaScript. No build step or heavy framework is required.
 
-## Özellikler
-- Responsive, açık tema arayüzü
-- Oyun kataloğu, arama ve kategori filtreleri
-- Cihazda saklanan favoriler ve son oynananlar
-- Snake Classic oynanabilir ilk oyun
-- PWA manifest ve temel service worker
+## Play
+Open the GitHub Pages site: https://kaunosizm.github.io/KAUPLAY/
 
-## Geliştirme
-Projeyi bir statik web sunucusunda çalıştırın. ES Modules nedeniyle `file://` yerine GitHub Pages veya yerel bir HTTP sunucusu kullanın.
+## Included games
+- **Snake Classic** — collect food, grow and avoid your tail.
+- **Orbit Switch** — switch between three lanes and dodge incoming hazards.
+- **Echo Grid** — remember and repeat an expanding light sequence.
+- **Color Courier** — catch good parcels and avoid bad deliveries.
+- **Phase Maze** — shift between two wall phases to reach the exit.
+- **Tide Tuner** — time each hit as the needle crosses the target.
 
-## Durum
-V0.1.0 — İlk arayüz ve Snake prototipi. Diğer oyun kartları sonraki sürümlerde eklenecek.
+## Features
+- Responsive layout and touch-friendly controls
+- Search, category filters, favorites and recent games
+- Installable PWA manifest and service-worker offline cache
+- Vanilla JavaScript modules; no external game engine
+
+## Development
+Serve the repository root with any static HTTP server. Open `index.html` through the server so ES modules and the service worker work correctly.
+
+## Roadmap
+Optional accounts, saved cross-device records, sound settings and more original arcade challenges.
