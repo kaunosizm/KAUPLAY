@@ -17,6 +17,6 @@ export function start(mount,onStatus=()=>{}){
  function end(){alive=false;clearInterval(timer);onStatus('Sinyal kayboldu · Skor '+score);startBtn.textContent='TEKRAR DENE';ctx.fillStyle='#06110fbd';ctx.fillRect(0,0,480,480);ctx.textAlign='center';ctx.fillStyle='#a8ffd5';ctx.font='800 32px sans-serif';ctx.fillText('SİNYAL KESİLDİ',240,225);ctx.fillStyle='#d5fff0';ctx.font='16px sans-serif';ctx.fillText('TOPLAM ENERJİ  '+score,240,258)}
  function change(d){if(!alive)return;const m={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[d];if(m&&!(m.x===-dir.x&&m.y===-dir.y))nextDir=m}
  const key=e=>{const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key.toLowerCase()];if(k){e.preventDefault();change(k)}};
- window.addEventListener('keydown',key);mount.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.dir)));startBtn.addEventListener('click',reset);draw();
+ placeFood();window.addEventListener('keydown',key);mount.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>change(b.dataset.dir)));startBtn.addEventListener('click',reset);draw();
  return()=>{alive=false;clearInterval(timer);window.removeEventListener('keydown',key)};
 }
