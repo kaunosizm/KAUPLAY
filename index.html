@@ -47,6 +47,15 @@
         </div>
         <p class="list-note">Çarkta bulunan isimler</p>
         <ol id="member-list" class="member-list"></ol>
+        <div class="editor">
+          <p class="editor-title">İSİM VE RENK DÜZENLE</p>
+          <form id="add-member-form" class="add-member-form">
+            <input id="new-member-name" type="text" maxlength="32" placeholder="Yeni isim yaz..." aria-label="Yeni katılımcı adı" required>
+            <input id="new-member-color" type="color" value="#ff3b30" aria-label="Yeni isim rengi" title="Yeni isim rengi">
+            <button type="submit">Ekle</button>
+          </form>
+          <p class="editor-hint">İsimleri listeden düzenleyebilir, her dilimin rengini ayrı seçebilirsin.</p>
+        </div>
         <button id="reset-button" class="reset-button" type="button">↺ <span>Listeyi sıfırla</span></button>
       </aside>
     </section>
