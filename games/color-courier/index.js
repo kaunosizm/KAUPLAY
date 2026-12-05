@@ -1,0 +1,13 @@
+export function start(mount,onStatus){
+ let score=0,lives=3,player=1,items=[],running=false,raf=0,last=0,spawn=0,keys={};
+ mount.innerHTML=`<div class="arcade-game courier-game"><div class="arcade-hud"><span>TESLİMAT <b id="cc-score">0</b></span><span>HAK <b id="cc-life">3</b></span></div><canvas width="420" height="480"></canvas><div class="arcade-controls"><button data-move="-1">←</button><button data-move="1">→</button></div><button class="arcade-main-btn" id="cc-start">BAŞLAT</button><p class="arcade-help">Sepeti sürükle veya oklarla hareket et. Yalnızca mor paketleri topla!</p></div>`;
+ const c=mount.querySelector('canvas'),ctx=c.getContext('2d'),btn=mount.querySelector('#cc-start'),scoreEl=mount.querySelector('#cc-score'),lifeEl=mount.querySelector('#cc-life');
+ function draw(){ctx.fillStyle='#f5f3ff';ctx.fillRect(0,0,420,480);ctx.strokeStyle='#e5e0f7';for(let x=70;x<420;x+=70){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,480);ctx.stroke()}ctx.fillStyle='#7655e8';ctx.beginPath();ctx.roundRect(35+player*70,420,50,27,8);ctx.fill();for(const o of items){ctx.fillStyle=o.good?'#8d6cf0':'#ff9b76';ctx.beginPath();ctx.roundRect(o.x-13,o.y-13,26,26,7);ctx.fill();ctx.fillStyle='white';ctx.font='14px sans-serif';ctx.fillText(o.good?'✦':'×',o.x-5,o.y+5)}}
+ function end(){running=false;cancelAnimationFrame(raf);btn.hidden=false;btn.textContent='TEKRAR OYNA';onStatus('Oyun bitti · '+score+' teslimat')}
+ function frame(t){if(!running)return;let dt=Math.min(32,t-last||16);last=t;spawn+=dt;if(spawn>650){spawn=0;items.push({x:70+Math.floor(Math.random()*5)*70,y:-15,good:Math.random()>.32})}items.forEach(o=>o.y+=dt*.23);items=items.filter(o=>{if(o.y>405&&o.y<455&&Math.abs(o.x-(60+player*70))<35){if(o.good){score++;scoreEl.textContent=score}else{lives--;lifeEl.textContent=lives}return false}return o.y<500});if(lives<=0){end();draw();return}draw();raf=requestAnimationFrame(frame)}
+ function move(d){player=Math.max(0,Math.min(4,player+d));draw()}
+ function key(e){if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1)}
+ function begin(){score=0;lives=3;player=2;items=[];spawn=0;last=0;running=true;btn.hidden=true;scoreEl.textContent=0;lifeEl.textContent=3;onStatus('Paketleri yakala!');raf=requestAnimationFrame(frame)}
+ btn.addEventListener('click',begin);window.addEventListener('keydown',key);mount.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>move(Number(b.dataset.move))));c.addEventListener('pointermove',e=>{if(!running||e.buttons===0)return;const r=c.getBoundingClientRect();player=Math.max(0,Math.min(4,Math.round((e.clientX-r.left)/r.width*5-.5)));draw()});draw();
+ return()=>{running=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',key)};
+}
