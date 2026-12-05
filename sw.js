@@ -1,4 +1,4 @@
-const CACHE = "11b-wheel-v3";
+const CACHE = "11b-wheel-v4";
 const FILES = [
   "./",
   "./index.html",
