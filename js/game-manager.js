@@ -1,9 +1,17 @@
-let cleanupCurrent=null;
+let cleanupCurrent=null,launchToken=0;
 export async function launchGame(game,mount,onStatus){
+ const token=++launchToken;
  if(cleanupCurrent){cleanupCurrent();cleanupCurrent=null}
  mount.innerHTML='';
- if(game.comingSoon){mount.innerHTML='<div class="coming"><div style="font-size:54px">🛠️</div><h3>Bu oyun hazırlanıyor</h3><p>Çok yakında KAUPLAY\'da!</p></div>';onStatus('Yakında');return}
- const mod=await import(game.module);
- cleanupCurrent=mod.start(mount,onStatus);
+ try{
+  const mod=await import(game.module);
+  if(token!==launchToken)return;
+  cleanupCurrent=mod.start(mount,onStatus);
+ }catch(error){
+  if(token!==launchToken)return;
+  mount.innerHTML='<div class="game-error"><div>⚠</div><h3>Oyun yüklenemedi</h3><p>Bu oyunu başlatırken bir sorun oluştu. Yeniden başlatmayı deneyebilirsin.</p></div>';
+  onStatus('Oyun yüklenirken hata oluştu');
+  console.error('KAUPLAY game load error:',error);
+ }
 }
-export function stopGame(){if(cleanupCurrent){cleanupCurrent();cleanupCurrent=null}}
+export function stopGame(){launchToken++;if(cleanupCurrent){cleanupCurrent();cleanupCurrent=null}}
