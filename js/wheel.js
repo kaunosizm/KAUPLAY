@@ -12,7 +12,7 @@
     "Ecrin AYDOĞAN",
     "Betül Erva ÇETİN"
   ];
-  const colors = ["#d98761","#779b83","#8290b6","#d5a65e","#b77e9e","#699eaa","#c28a72","#8b9c68","#a28ab7","#d18d83","#6e9a91"];
+  const colors = ["#ff3b30","#ff9500","#ffd60a","#34c759","#00c7be","#32ade6","#0a84ff","#5856d6","#af52de","#ff2d78","#ff375f"];
   const $ = (id) => document.getElementById(id);
   const wheel = $("wheel");
   const slices = $("wheel-slices");
@@ -60,9 +60,9 @@
       label.setAttribute("text-anchor","middle");
       label.setAttribute("dominant-baseline","middle");
       label.setAttribute("transform",`rotate(${mid} 300 300)`);
-      label.setAttribute("x","300"); label.setAttribute("y",String(n > 9 ? 105 : 112));
-      const short = member.length > 19 ? member.replace("Yunus Emre","Y. Emre").replace("Mustafa Efe","M. Efe").replace("Melis Nur","M. Nur").replace("Elif Şule","E. Şule").replace("Ömer Faruk","Ö. Faruk").replace("Betül Erva","B. Erva") : member;
-      label.textContent = short;
+      label.setAttribute("x","300"); label.setAttribute("y",String(n > 9 ? 125 : 132));
+      const wheelNames = ["Zeynep","Melis","Elif","Esranur","Yunus E.","Mustafa","Yunus S.","Ömer","Nazlı","Ecrin","Betül"];
+      label.textContent = wheelNames[initialMembers.indexOf(member)] || member.split(" ")[0];
       slices.append(label);
     });
     count.textContent = `${n} kişi`;
@@ -92,10 +92,11 @@
     currentWinner=members[selectedIndex];
     const step=360/members.length;
     const center=-90+(selectedIndex+.5)*step;
+    // Seçilen dilimin merkezi dönüş sonunda sabit okun (12 yönü) altına gelir.
     const target=(((-90-center)%360)+360)%360;
     const current=((rotation%360)+360)%360;
     const delta=((target-current)+360)%360;
-    rotation += 360*6+delta;
+    rotation += 360*7+delta;
     wheel.style.transform=`rotate(${rotation}deg)`;
     $("wheel").parentElement.classList.add("spinning");
     window.setTimeout(()=>{
