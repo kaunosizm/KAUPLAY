@@ -1,0 +1,14 @@
+export function start(mount,onStatus){
+ let score=0,lane=0,alive=true,started=false,raf=0,last=0,spawn=0,items=[],speed=2.7;
+ mount.innerHTML=`<div class="arcade-game orbit-game"><div class="arcade-hud"><span>SKOR <b id="os-score">0</b></span><span>EN İYİ REFLEKS</span><span>HIZ <b id="os-speed">1x</b></span></div><canvas id="os-canvas" width="420" height="520"></canvas><button class="arcade-main-btn" id="os-start">BAŞLAT</button><p class="arcade-help">Şerit değiştirmek için ekrana dokun veya ← → kullan.</p></div>`;
+ const c=mount.querySelector('canvas'),ctx=c.getContext('2d'),btn=mount.querySelector('button'),scoreEl=mount.querySelector('#os-score'),speedEl=mount.querySelector('#os-speed');
+ function draw(){ctx.clearRect(0,0,420,520);ctx.fillStyle='#f2efff';ctx.fillRect(0,0,420,520);ctx.strokeStyle='#d8d0f5';ctx.setLineDash([8,10]);ctx.beginPath();ctx.moveTo(140,0);ctx.lineTo(140,520);ctx.moveTo(280,0);ctx.lineTo(280,520);ctx.stroke();ctx.setLineDash([]);for(const o of items){ctx.fillStyle=o.color;ctx.beginPath();ctx.roundRect(o.x-20,o.y-20,40,40,10);ctx.fill()}ctx.fillStyle='#7655e8';ctx.beginPath();ctx.arc(70+lane*140,450,16,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(70+lane*140,450,5,0,7);ctx.fill()}
+ function end(){alive=false;cancelAnimationFrame(raf);btn.hidden=false;btn.textContent='TEKRAR OYNA';onStatus('Oyun bitti · Skor: '+score)}
+ function frame(t){if(!alive)return;let dt=Math.min(32,t-last||16);last=t;spawn+=dt;if(spawn>Math.max(330,850-score*5)){spawn=0;const l=Math.floor(Math.random()*3);items.push({x:70+l*140,y:-25,l,color:['#ff7b8b','#f5b942','#38b98a'][l]})}for(const o of items)o.y+=speed*dt/16;items=items.filter(o=>o.y<550);for(const o of items)if(o.l===lane&&o.y>425&&o.y<475){end();draw();return}score+=dt/1000;scoreEl.textContent=Math.floor(score);speed=2.7+score/35;speedEl.textContent=(speed/2.7).toFixed(1)+'x';draw();raf=requestAnimationFrame(frame)}
+ function move(d){if(!started||!alive)return;lane=Math.max(0,Math.min(2,lane+d));draw()}
+ function key(e){if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1)}
+ function tap(e){const r=c.getBoundingClientRect();move(e.clientX<r.left+r.width/2?-1:1)}
+ function begin(){score=0;lane=1;alive=true;started=true;items=[];spawn=0;last=0;btn.hidden=true;onStatus('Şerit değiştir ve engellerden kaç!');raf=requestAnimationFrame(frame)}
+ btn.addEventListener('click',begin);c.addEventListener('pointerdown',tap);window.addEventListener('keydown',key);draw();
+ return()=>{alive=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',key);btn.removeEventListener('click',begin);c.removeEventListener('pointerdown',tap)};
+}
