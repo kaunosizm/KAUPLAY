@@ -1,56 +1,77 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#7655e8">
-  <meta name="description" content="KAUPLAY — Altı ayrı dünyada altı özgün arcade oyunu.">
-  <title>KAUPLAY — Arcade Merkezi</title>
-  <link rel="manifest" href="./manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="11/B sınıfı için eğlenceli ve adil isim seçme çarkı.">
+  <title>11/B Çarkı</title>
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/responsive.css">
-  <link rel="stylesheet" href="./css/arcade-worlds.css">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/wheel.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="KAUPLAY ana sayfa"><span class="brand-mark">K</span><span>KAU<span class="brand-accent">PLAY</span></span></a>
-    <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Oyun ara..." autocomplete="off"><kbd>⌘ K</kbd></label>
-    <nav class="top-actions"><button class="icon-btn" id="favoritesNav" aria-label="Favoriler">♡</button><button class="profile-btn" id="profileBtn"><span class="avatar">G</span><span id="profileLabel">Misafir</span></button></nav>
+    <a class="brand" href="./" aria-label="11/B Çarkı ana sayfa"><span class="brand-mark">11</span><span>11/B <b>ÇARKI</b></span></a>
+    <span class="top-note"><i></i> SINIF ETKİNLİĞİ</span>
   </header>
-  <main class="layout">
-    <aside class="sidebar">
-      <p class="side-label">MENÜ</p>
-      <button class="side-link active" data-view="all"><span>▦</span> Keşfet</button>
-      <button class="side-link" data-view="popular"><span>🔥</span> Popüler</button>
-      <button class="side-link" data-view="recent"><span>◷</span> Son oynananlar</button>
-      <button class="side-link" data-view="favorites"><span>♡</span> Favoriler</button>
-      <div class="side-divider"></div><p class="side-label">KATEGORİLER</p>
-      <button class="side-link category-link" data-category="Arcade">🕹️ Arcade</button>
-      <button class="side-link category-link" data-category="Puzzle">🧩 Bulmaca</button>
-      <button class="side-link category-link" data-category="Classic">⭐ Klasikler</button>
-      <div class="sidebar-note"><div class="note-icon">✦</div><strong>Oyun molası?</strong><p>Sevdiğin mini oyunları keşfet ve rekorunu kır.</p></div>
-      <div class="sidebar-footer">KAUPLAY <span>v0.3.0</span></div>
-    </aside>
-    <section class="content" id="homeView">
-      <section class="hero">
-        <div class="hero-copy"><span class="eyebrow"><i></i> MINI ARCADE DÜNYASI</span><h1>Küçük oyunlar,<br><em>büyük eğlence.</em></h1><p>Favori klasiklerini keşfet. İndirmen gerekmez, hemen oynamaya başla.</p><button class="primary-btn" id="exploreBtn">Oyunları keşfet <span>→</span></button></div>
-        <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="floating-tile tile-one">🪐</div><div class="floating-tile tile-two">🔮</div><div class="floating-tile tile-three">📦</div><div class="hero-score"><span>✦</span><b>PLAY</b><small>YOUR WAY</small></div></div>
-      </section>
-      <div class="section-heading"><div><span class="eyebrow muted">SENİN İÇİN</span><h2 id="sectionTitle">Oyunları keşfet</h2></div><span class="game-count" id="gameCount">0 oyun</span></div>
-      <div class="chips" id="categoryChips"><button class="chip selected" data-category="all">Tümü</button><button class="chip" data-category="Arcade">Arcade</button><button class="chip" data-category="Puzzle">Bulmaca</button><button class="chip" data-category="Classic">Klasikler</button></div>
-      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
-      <div class="empty-state hidden" id="emptyState"><span>🎮</span><h3>Burada henüz oyun yok</h3><p>Başka bir kategori veya arama deneyebilirsin.</p></div>
-      <footer class="footer">© 2026 KAUPLAY <span>Play more. Enjoy more.</span></footer>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">ŞANSINI DENE</p>
+      <h1>Bugün şans <span>kimden</span> yana?</h1>
+      <p class="subtitle">Çarkı çevir, sonucu gör. Herkesin şansı eşit.</p>
     </section>
-    <section class="play-view hidden" id="playView">
-      <button class="back-btn" id="backBtn">← Tüm oyunlar</button>
-      <div class="play-heading"><div><span class="eyebrow muted" id="playCategory">ARCADE</span><h1 id="playTitle">Snake</h1><p id="playDescription">Klasik yılan oyunu.</p></div><button class="icon-btn favorite-large" id="playFavorite" aria-label="Favorilere ekle">♡</button></div>
-      <div class="game-shell"><div class="game-toolbar"><span id="gameStatus">Oynamaya hazır mısın?</span><button class="small-btn" id="restartGame">↻ Yeniden başlat</button></div><div id="gameMount" class="game-mount"></div></div>
-      <p class="game-tip" id="gameTip">💡 Kontroller: Klavyendeki yön tuşlarını kullan.</p>
+
+    <section class="layout" aria-label="İsim seçme çarkı">
+      <div class="wheel-panel">
+        <div class="wheel-stage">
+          <div class="pointer" aria-hidden="true"></div>
+          <div class="wheel-shell">
+            <svg id="wheel" viewBox="0 0 600 600" role="img" aria-label="11 kişilik isim çarkı">
+              <circle cx="300" cy="300" r="296" fill="#fff" stroke="#e8e2d8" stroke-width="8"/>
+              <g id="wheel-slices"></g>
+              <circle cx="300" cy="300" r="54" fill="#fff" stroke="#f0ece5" stroke-width="8"/>
+              <circle cx="300" cy="300" r="12" fill="#27251f"/>
+            </svg>
+          </div>
+        </div>
+        <button id="spin-button" class="spin-button" type="button"><span class="button-icon">↻</span> ÇARKI ÇEVİR</button>
+        <p class="spin-hint" id="spin-hint">Hazırsan şansını dene!</p>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">KATILIMCILAR</p><h2>11/B Çarkı</h2></div>
+          <span class="count" id="member-count">11 kişi</span>
+        </div>
+        <p class="list-note">Çarkta bulunan isimler</p>
+        <ol id="member-list" class="member-list"></ol>
+        <button id="reset-button" class="reset-button" type="button">↺ <span>Listeyi sıfırla</span></button>
+      </aside>
     </section>
+
+    <section class="history" id="history-section" hidden>
+      <div class="history-title"><h2>Son çıkanlar</h2><button id="clear-history" type="button">Geçmişi temizle</button></div>
+      <ol id="history-list"></ol>
+    </section>
+    <footer><span>11/B ÇARKI</span><span>Şans herkese eşit.</span></footer>
   </main>
-  <dialog id="authDialog" class="auth-dialog"><form method="dialog"><button class="dialog-close" aria-label="Kapat">×</button><div class="auth-logo">K</div><h2>KAUPLAY hesabın</h2><p>Hesap özelliği yakında aktif olacak. Şimdilik oyunlarını misafir olarak keşfedebilirsin.</p><button class="primary-btn">Anladım</button></form></dialog>
-  <script type="module" src="./js/app.js"></script>
+
+  <div class="modal" id="winner-modal" hidden role="dialog" aria-modal="true" aria-labelledby="winner-title">
+    <div class="modal-card">
+      <button class="modal-close" id="close-modal" aria-label="Kapat">×</button>
+      <div class="winner-confetti" aria-hidden="true">✦</div>
+      <p class="eyebrow">ÇARKIN SEÇİMİ</p>
+      <h2 id="winner-title">Kazanan belli oldu!</h2>
+      <p class="winner-name" id="winner-name"></p>
+      <p class="winner-caption">Bugünün şanslı ismi 🎉</p>
+      <div class="modal-actions">
+        <button id="remove-winner" class="remove-button" type="button">Listeden çıkar</button>
+        <button id="spin-again" class="again-button" type="button">Tekrar çevir</button>
+      </div>
+    </div>
+  </div>
+  <script src="./js/wheel.js" defer></script>
 </body>
 </html>
